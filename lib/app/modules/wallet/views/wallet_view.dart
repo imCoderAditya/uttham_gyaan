@@ -51,7 +51,7 @@ class WalletView extends GetView<WalletController> {
                       SizedBox(height: 20.h),
                       referralLinkButton(
                         context,
-                        "https://utthamgyaankamao.com/Registration.aspx?ReferredByUserID=$userId",
+                        "https://uttamkgyankamao.com/Registration.aspx?ReferredByUserID=$userId",
                       ),
                     ],
                   ),

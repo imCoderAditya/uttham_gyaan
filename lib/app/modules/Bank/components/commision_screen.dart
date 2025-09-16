@@ -210,10 +210,12 @@ class CommissionsScreen extends GetView<BankController> {
               : ListView.separated(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (context,index){
-                return  _buildCommissionCard(commissions[index]);
-              }, separatorBuilder:(context,index) =>SizedBox(), itemCount: commissions.length)
-              
+                itemBuilder: (context, index) {
+                  return _buildCommissionCard(commissions[index]);
+                },
+                separatorBuilder: (context, index) => SizedBox(),
+                itemCount: commissions.length,
+              ),
         ],
       ),
     );
@@ -420,7 +422,7 @@ class CommissionsScreen extends GetView<BankController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        commission.referredUserName.toString().capitalize??"",
+                        commission.referredUserName.toString().capitalize ?? "",
                         style: AppTextStyles.body().copyWith(
                           fontWeight: FontWeight.w600,
                         ),
@@ -489,7 +491,7 @@ class CommissionsScreen extends GetView<BankController> {
                   ),
                   SizedBox(width: 4.w),
                   Text(
-                  AppDateUtils.extractDate(commission.generatedDate, 4),
+                    AppDateUtils.extractDate(commission.generatedDate, 4),
                     style: AppTextStyles.small().copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -533,7 +535,7 @@ class CommissionsScreen extends GetView<BankController> {
           Text("no_commissions_yet".tr, style: AppTextStyles.headlineMedium()),
           SizedBox(height: 8.h),
           Text(
-            "start_referring".tr,
+            "shareMoneyEveryReferral".tr,
             style: AppTextStyles.caption(),
             textAlign: TextAlign.center,
           ),

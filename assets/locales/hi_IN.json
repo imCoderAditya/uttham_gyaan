@@ -28,7 +28,7 @@
   "notifications": "सूचनाएं",
   "privacy_policy": "गोपनीयता नीति",
   "help_support": "सहायता और समर्थन",
-  "about": "के बारे में",
+  "about": "अबाउट अस",
   "logout": "लॉगआउट",
   "welcome_user": "स्वागत उपयोगकर्ता",
   "explore_courses": "अद्भुत पाठ्यक्रमों का अन्वेषण करें",
@@ -332,6 +332,8 @@
   "remember_password": "पासवर्ड याद है?",
   "back_to_login": "लॉगिन पर जाएं",
   "reset_password_error": "पासवर्ड रीसेट करने में विफल। कृपया बाद में पुनः प्रयास करें।",
-  "totalWithdrawalRequest": "कुल विड्रॉवल रिक्वेस्ट"
-
+  "totalWithdrawalRequest": "कुल विड्रॉवल रिक्वेस्ट",
+  "userId": "उपयोगकर्ता आईडी",
+  "shareMoneyEveryReferral": "इस अवसर को साझा करें और हर रेफ़रल पर पैसे कमाएँ!",
+  "terms_condition": "नियम और शर्तें"
 }

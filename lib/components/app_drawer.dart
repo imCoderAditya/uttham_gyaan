@@ -12,6 +12,7 @@ import 'package:uttham_gyaan/app/modules/mycourse/views/mycourse_view.dart';
 import 'package:uttham_gyaan/app/modules/profile/controllers/profile_controller.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
+import 'package:uttham_gyaan/components/web_view_ui.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -71,6 +72,13 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => {Get.back(), Get.toNamed(Routes.PROFILE)},
                 ),
 
+                // _buildMenuItem(
+                //   context,
+                //   icon: Icons.person_rounded,
+                //   title: 'profile'.tr,
+                //   onTap: () => {Get.back(), Get.toNamed(Routes.PROFILE)},
+                // ),
+
                 // Divider
                 Container(
                   margin: EdgeInsets.symmetric(
@@ -104,24 +112,42 @@ class AppDrawer extends StatelessWidget {
                 //   title: 'notifications'.tr,
                 //   onTap: () => Get.back(),
                 // ),
-                // _buildMenuItem(
-                //   context,
-                //   icon: Icons.privacy_tip_rounded,
-                //   title: 'privacy_policy'.tr,
-                //   onTap: () => Get.back(),
-                // ),
-                // _buildMenuItem(
-                //   context,
-                //   icon: Icons.help_rounded,
-                //   title: 'help_support'.tr,
-                //   onTap: () => Get.back(),
-                // ),
-                // _buildMenuItem(
-                //   context,
-                //   icon: Icons.info_rounded,
-                //   title: 'about'.tr,
-                //   onTap: () => Get.back(),
-                // ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.upcoming_sharp,
+                  title: 'about'.tr,
+                  onTap:
+                      () => Get.to(
+                        WebViewUi(
+                          title: 'about'.tr,
+                          url: "https://uttamkgyankamao.com/About_us.aspx",
+                        ),
+                      ),
+                ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.policy,
+                  title: 'privacy_policy'.tr,
+                  onTap:
+                      () => Get.to(
+                        WebViewUi(
+                          title: 'privacy_policy'.tr,
+                          url:
+                              "https://uttamkgyankamao.com/Privacy_and_Policy.aspx",
+                        ),
+                      ),
+                ),
+                _buildMenuItem(
+                  context,
+                  icon: Icons.privacy_tip,
+                  title: 'terms_condition'.tr,
+                  onTap:
+                      () => Get.to(WebViewUi(
+                        title: 'terms_condition'.tr,
+                        url:
+                            "https://uttamkgyankamao.com/Term_and_Conditions.aspx",
+                      )),
+                ),
 
                 // Divider
                 Container(

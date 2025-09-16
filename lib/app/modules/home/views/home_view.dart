@@ -43,11 +43,10 @@ class HomeView extends StatelessWidget {
                         child: Padding(
                           padding: EdgeInsets.only(top: 16.h),
                           child: ImageCarouselSlider(
-                            imageUrls: controller.sliderImage,
+                            imageUrls: controller.sliderModel,
                             height: 210,
                             onChange: (value) {
                               debugPrint("Response : ${value.id}");
-                              // Get.to(CourseDetailsView(courseData:value));
                             },
                             autoPlay: true,
                             indicatorStyle: IndicatorStyle.line,

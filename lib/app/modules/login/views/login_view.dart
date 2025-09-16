@@ -378,6 +378,8 @@ class LoginView extends GetView<LoginController> {
               SnackBarView.showError(message: "enter_password".tr);
               return;
             }
+
+            FocusScope.of(context).unfocus();
             controller.login();
           },
           style: ElevatedButton.styleFrom(

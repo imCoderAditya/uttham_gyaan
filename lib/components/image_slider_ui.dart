@@ -4,6 +4,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:uttham_gyaan/app/core/config/theme/app_colors.dart';
+import 'package:uttham_gyaan/app/data/model/slider/slider_model.dart';
 
 // =============================================================================
 // ENUMS
@@ -20,7 +21,13 @@ class CarouselItem {
   final String? description;
   final VoidCallback? onTap;
 
-  CarouselItem({this.imageUrl, this.title, this.description, this.id, this.onTap});
+  CarouselItem({
+    this.imageUrl,
+    this.title,
+    this.description,
+    this.id,
+    this.onTap,
+  });
 }
 
 // =============================================================================
@@ -77,7 +84,10 @@ class CarouselIndicator extends StatelessWidget {
             width: size ?? 8.0,
             height: size ?? 8.0,
             margin: const EdgeInsets.symmetric(horizontal: 4.0),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: isActive ? activeColor : inactiveColor),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: isActive ? activeColor : inactiveColor,
+            ),
           ),
         );
       }),
@@ -121,7 +131,13 @@ class CarouselIndicator extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isActive ? activeColor : inactiveColor,
-              border: isActive ? Border.all(color: activeColor.withOpacity(0.3), width: 2) : null,
+              border:
+                  isActive
+                      ? Border.all(
+                        color: activeColor.withOpacity(0.3),
+                        width: 2,
+                      )
+                      : null,
             ),
           ),
         );
@@ -129,7 +145,11 @@ class CarouselIndicator extends StatelessWidget {
     );
   }
 
-  Widget _buildSlideIndicator(BuildContext context, Color activeColor, Color inactiveColor) {
+  Widget _buildSlideIndicator(
+    BuildContext context,
+    Color activeColor,
+    Color inactiveColor,
+  ) {
     return SizedBox(
       height: 20,
       child: Stack(
@@ -142,17 +162,27 @@ class CarouselIndicator extends StatelessWidget {
                 width: 8.0,
                 height: 8.0,
                 margin: const EdgeInsets.symmetric(horizontal: 4.0),
-                decoration: BoxDecoration(shape: BoxShape.circle, color: inactiveColor),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: inactiveColor,
+                ),
               );
             }),
           ),
           AnimatedPositioned(
             duration: const Duration(milliseconds: 300),
-            left: (currentIndex * 16.0) + (MediaQuery.of(context).size.width / 2) - (itemCount * 8.0) - 6,
+            left:
+                (currentIndex * 16.0) +
+                (MediaQuery.of(context).size.width / 2) -
+                (itemCount * 8.0) -
+                6,
             child: Container(
               width: 12.0,
               height: 12.0,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: activeColor),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: activeColor,
+              ),
             ),
           ),
         ],
@@ -163,10 +193,16 @@ class CarouselIndicator extends StatelessWidget {
   Widget _buildNumberIndicator(BuildContext context, Color activeColor) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(color: activeColor.withOpacity(0.8), borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+        color: activeColor.withOpacity(0.8),
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Text(
         '${currentIndex + 1} / $itemCount',
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: Colors.white,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
@@ -176,8 +212,8 @@ class CarouselIndicator extends StatelessWidget {
 // IMAGE CAROUSEL SLIDER
 // =============================================================================
 class ImageCarouselSlider extends StatefulWidget {
-  final List<CarouselItem> imageUrls;
-  
+  final List<SliderModel> imageUrls;
+
   final double height;
   final bool autoPlay;
   final Duration autoPlayInterval;
@@ -223,7 +259,10 @@ class _ImageCarouselSliderState extends State<ImageCarouselSlider> {
       itemCount: widget.imageUrls.length,
       itemBuilder: (context, index, realIndex) {
         return GestureDetector(
-          onTap: () => widget.onChange!(widget.imageUrls[index]),
+          onTap:
+              () => widget.onChange!(
+                (widget.imageUrls[index].imageUrl ?? "") as CarouselItem,
+              ),
           child: _buildImageItem(widget.imageUrls[index].imageUrl ?? ""),
         );
       },
@@ -252,7 +291,13 @@ class _ImageCarouselSliderState extends State<ImageCarouselSlider> {
       margin: const EdgeInsets.symmetric(horizontal: 8.0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.0),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 4))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12.0),
@@ -276,7 +321,8 @@ class _ImageCarouselSliderState extends State<ImageCarouselSlider> {
         child: CircularProgressIndicator(
           value:
               loadingProgress.expectedTotalBytes != null
-                  ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
+                  ? loadingProgress.cumulativeBytesLoaded /
+                      loadingProgress.expectedTotalBytes!
                   : null,
         ),
       ),
@@ -289,8 +335,15 @@ class _ImageCarouselSliderState extends State<ImageCarouselSlider> {
       child: Card(
         elevation: 2,
         margin: EdgeInsets.zero,
-        color: Get.isDarkMode ? AppColors.accentColor.withValues(alpha: 0.6) : AppColors.white,
-        child: Icon(Icons.broken_image, size: 60, color: Get.isDarkMode ? Colors.white : AppColors.accentColor),
+        color:
+            Get.isDarkMode
+                ? AppColors.accentColor.withValues(alpha: 0.6)
+                : AppColors.white,
+        child: Icon(
+          Icons.broken_image,
+          size: 60,
+          color: Get.isDarkMode ? Colors.white : AppColors.accentColor,
+        ),
       ),
     );
   }
@@ -303,7 +356,11 @@ class _ImageCarouselSliderState extends State<ImageCarouselSlider> {
       activeColor: widget.indicatorActiveColor,
       inactiveColor: widget.indicatorInactiveColor,
       onTap:
-          (index) => _carouselController.animateTo(1.0, duration: Duration(microseconds: 2000), curve: Curves.bounceIn),
+          (index) => _carouselController.animateTo(
+            1.0,
+            duration: Duration(microseconds: 2000),
+            curve: Curves.bounceIn,
+          ),
     );
   }
 }
@@ -312,7 +369,7 @@ class _ImageCarouselSliderState extends State<ImageCarouselSlider> {
 // CONTENT CAROUSEL SLIDER
 // =============================================================================
 class ContentCarouselSlider extends StatefulWidget {
-  final List<CarouselItem> items;
+  final List<SliderModel> items;
   final double height;
   final bool autoPlay;
   final IndicatorStyle indicatorStyle;
@@ -339,7 +396,13 @@ class _ContentCarouselSliderState extends State<ContentCarouselSlider> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [_buildCarousel(), const SizedBox(height: 16), _buildIndicator()]);
+    return Column(
+      children: [
+        _buildCarousel(),
+        const SizedBox(height: 16),
+        _buildIndicator(),
+      ],
+    );
   }
 
   Widget _buildCarousel() {
@@ -363,18 +426,27 @@ class _ContentCarouselSliderState extends State<ContentCarouselSlider> {
     );
   }
 
-  Widget _buildContentItem(CarouselItem item) {
+  Widget _buildContentItem(SliderModel item) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 8.0),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16.0),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 4))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [if (item.imageUrl != null) _buildItemImage(item.imageUrl!), _buildItemContent(item)],
+        children: [
+          if (item.imageUrl != null) _buildItemImage(item.imageUrl!),
+          _buildItemContent(item),
+        ],
       ),
     );
   }
@@ -383,7 +455,10 @@ class _ContentCarouselSliderState extends State<ContentCarouselSlider> {
     return Expanded(
       flex: 3,
       child: ClipRRect(
-        borderRadius: const BorderRadius.only(topLeft: Radius.circular(16.0), topRight: Radius.circular(16.0)),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(16.0),
+          topRight: Radius.circular(16.0),
+        ),
         child: Image.network(
           imageUrl,
           width: double.infinity,
@@ -399,7 +474,7 @@ class _ContentCarouselSliderState extends State<ContentCarouselSlider> {
     );
   }
 
-  Widget _buildItemContent(CarouselItem item) {
+  Widget _buildItemContent(SliderModel item) {
     return Expanded(
       flex: 2,
       child: Padding(
@@ -408,30 +483,22 @@ class _ContentCarouselSliderState extends State<ContentCarouselSlider> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (item.title != null) ...[
+            if (item.imageUrl != null) ...[
               Text(
-                item.title!,
+                item.sliderId.toString(),
                 style: Theme.of(context).textTheme.headlineSmall,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 8),
             ],
-            if (item.description != null) ...[
-              Text(
-                item.description!,
-                style: Theme.of(context).textTheme.bodyMedium,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-            if (item.onTap != null) ...[
-              const Spacer(),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(onPressed: item.onTap, child: const Text('Read More')),
-              ),
-            ],
+
+            Text(
+              item.orderNo.toString(),
+              style: Theme.of(context).textTheme.bodyMedium,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
           ],
         ),
       ),
@@ -446,122 +513,11 @@ class _ContentCarouselSliderState extends State<ContentCarouselSlider> {
       activeColor: widget.indicatorActiveColor,
       inactiveColor: widget.indicatorInactiveColor,
       onTap:
-          (index) => _carouselController.animateTo(1.0, duration: Duration(microseconds: 2000), curve: Curves.bounceIn),
-    );
-  }
-}
-
-// =============================================================================
-// EXAMPLE USAGE PAGE
-// =============================================================================
-class CarouselExamplePage extends StatelessWidget {
-  const CarouselExamplePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Carousel Slider Examples')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // _buildImageCarouselSection(context),
-            const SizedBox(height: 32),
-            // _buildContentCarouselSection(context),
-            const SizedBox(height: 32),
-            _buildIndicatorExamplesSection(context),
-            const SizedBox(height: 32),
-            _buildSimpleCarouselSection(context),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildIndicatorExamplesSection(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Indicator Styles', style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 16),
-        _buildIndicatorExample(context, 'Dot', IndicatorStyle.dot, 2),
-        const SizedBox(height: 12),
-        _buildIndicatorExample(context, 'Line', IndicatorStyle.line, 1),
-        const SizedBox(height: 12),
-        _buildIndicatorExample(context, 'Scale', IndicatorStyle.scale, 0),
-        const SizedBox(height: 12),
-        _buildIndicatorExample(context, 'Number', IndicatorStyle.number, 3),
-      ],
-    );
-  }
-
-  Widget _buildIndicatorExample(BuildContext context, String title, IndicatorStyle style, int currentIndex) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(12)),
-      child: Column(
-        children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          CarouselIndicator(
-            itemCount: 5,
-            currentIndex: currentIndex,
-            style: style,
-            onTap: (index) => print('$title $index tapped'),
+          (index) => _carouselController.animateTo(
+            1.0,
+            duration: Duration(microseconds: 2000),
+            curve: Curves.bounceIn,
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSimpleCarouselSection(BuildContext context) {
-    final quotes = [
-      'The journey of a thousand miles begins with one step.',
-      'Life is what happens when you\'re busy making other plans.',
-      'The future belongs to those who believe in the beauty of their dreams.',
-    ];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Simple Text Carousel', style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 16),
-        CarouselSlider.builder(
-          itemCount: quotes.length,
-          itemBuilder: (context, index, realIndex) {
-            return Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(24.0),
-              margin: const EdgeInsets.symmetric(horizontal: 8.0),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Theme.of(context).primaryColor.withOpacity(0.8), Theme.of(context).primaryColor],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(16.0),
-              ),
-              child: Center(
-                child: Text(
-                  quotes[index],
-                  style: Theme.of(
-                    context,
-                  ).textTheme.headlineSmall?.copyWith(color: Colors.white, fontStyle: FontStyle.italic),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            );
-          },
-          options: CarouselOptions(
-            height: 150,
-            autoPlay: true,
-            autoPlayInterval: const Duration(seconds: 5),
-            enlargeCenterPage: true,
-            viewportFraction: 0.9,
-          ),
-        ),
-      ],
     );
   }
 }

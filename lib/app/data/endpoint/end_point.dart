@@ -6,6 +6,7 @@ class EndPoint {
   //All Course
   static const allcourse = "$baseurl/Course/getallcourse";
   static const allCourseVideo = "$baseurl/Course/SearchCourseVideos";
+  static const getsliders = "$baseurl/Slider/getsliders";
 
   static const myCourse = "$baseurl/Course/GetPurchasedCourses";
 

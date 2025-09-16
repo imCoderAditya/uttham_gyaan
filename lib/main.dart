@@ -14,10 +14,25 @@ void main() async {
   await GetStorage.init();
   await AppTranslations.init();
   Get.put(ThemeController()); // Initialize controller
-
+  // Set this to true or false depending on your goal
+  SecureScreen.setSecureEnabled(true); // true = prevent screenshots
   final savedLocale = getSavedLocale();
   runApp(MyApp(savedLocale: savedLocale));
 }
+
+// 
+class SecureScreen {
+  static const MethodChannel _channel = MethodChannel('secure_screen');
+
+  static Future<void> setSecureEnabled(bool enabled) async {
+    if (enabled) {
+      await _channel.invokeMethod('enableSecure');
+    } else {
+      await _channel.invokeMethod('disableSecure');
+    }
+  }
+}
+
 
 class MyApp extends StatelessWidget {
   final Locale? savedLocale;

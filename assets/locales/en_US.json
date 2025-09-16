@@ -27,7 +27,7 @@
   "notifications": "Notifications",
   "privacy_policy": "Privacy Policy",
   "help_support": "Help & Support",
-  "about": "About",
+  "about": "About Us",
   "logout": "Logout",
   "welcome_user": "Welcome User",
   "explore_courses": "Explore amazing courses",
@@ -299,11 +299,15 @@
   "forget_password": "Forget Password?",
   "reset_password_subtitle": "Don't worry, we'll help you reset it",
   "reset_password": "Reset Password",
- "reset_instruction": "Enter your mobile number and email and we'll send you instructions to reset your password",
+  "reset_instruction": "Enter your mobile number and email and we'll send you instructions to reset your password",
   "reset_info": "We'll send a verification code to your registered mobile number",
   "send_reset_code": "Send Reset Code",
   "remember_password": "Remember your password?",
   "back_to_login": "Back to Login",
   "reset_password_error": "Failed to reset password. Please try again later.",
-  "totalWithdrawalRequest": "Total Withdrawal Request"
+  "totalWithdrawalRequest": "Total Withdrawal Request",
+  "userId": "User Id",
+  "shareMoneyEveryReferral": "Share the opportunity and earn money with every referral!",
+  "terms_condition":"Terms and Conditions"
+  
 }

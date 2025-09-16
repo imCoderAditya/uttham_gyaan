@@ -201,7 +201,7 @@ class ProfileView extends GetView<ProfileController> {
                     SizedBox(height: 20.h),
                     // User name with enhanced styling
                     Text(
-                      userData?.fullName?.capitalize?? "loading".tr,
+                      userData?.fullName?.capitalize ?? "loading".tr,
                       style: AppTextStyles.headlineLarge().copyWith(
                         color: AppColors.white,
                         fontWeight: FontWeight.bold,
@@ -363,7 +363,7 @@ class ProfileView extends GetView<ProfileController> {
           SizedBox(height: 24.h),
           _buildInfoRow(
             context,
-            Icons.badge_outlined,
+            Icons.person,
             "full_name".tr,
             userData?.fullName?.capitalize ?? "not_provided".tr,
           ),
@@ -373,6 +373,17 @@ class ProfileView extends GetView<ProfileController> {
             Icons.verified_user_outlined,
             "account_status".tr,
             userData?.isVerified == true ? "verified".tr : "unverified".tr,
+            valueColor:
+                userData?.isVerified == true
+                    ? AppColors.sucessPrimary
+                    : AppColors.secondaryPrimary,
+          ),
+          SizedBox(height: 20.h),
+          _buildInfoRow(
+            context,
+            Icons.badge_outlined,
+            "userId".tr,
+            userData?.userId.toString() ?? "",
             valueColor:
                 userData?.isVerified == true
                     ? AppColors.sucessPrimary
