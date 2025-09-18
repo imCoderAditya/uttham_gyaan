@@ -28,4 +28,6 @@ class EndPoint {
   static const paymentsRequest = "$baseurl/payments/withdraw";
   static const certificateAPI = "$baseurl/courseprogress/summary";
   static const forgetrequest = "$baseurl/CourseProgress/forgetrequest";
+  static const userUpdate = "$baseurl/User/update";
+  static const chnagePassword = "$baseurl/User/change-password";
 }

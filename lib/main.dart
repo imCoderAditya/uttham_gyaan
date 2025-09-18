@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -8,6 +11,7 @@ import 'package:uttham_gyaan/app/core/config/theme/theme_controller.dart';
 import 'package:uttham_gyaan/app/core/contants/constant.dart';
 import 'package:uttham_gyaan/app/locales/locales.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
+import 'package:uttham_gyaan/components/restart_app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,24 +19,31 @@ void main() async {
   await AppTranslations.init();
   Get.put(ThemeController()); // Initialize controller
   // Set this to true or false depending on your goal
-  SecureScreen.setSecureEnabled(true); // true = prevent screenshots
+
   final savedLocale = getSavedLocale();
-  runApp(MyApp(savedLocale: savedLocale));
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (Platform.isAndroid) {
+      SecureScreen.setSecureEnabled(true); // true = prevent screenshots
+    }
+  });
+  runApp(RestartWidget(child: MyApp(savedLocale: savedLocale)));
 }
 
-// 
+//
 class SecureScreen {
-  static const MethodChannel _channel = MethodChannel('secure_screen');
-
   static Future<void> setSecureEnabled(bool enabled) async {
-    if (enabled) {
-      await _channel.invokeMethod('enableSecure');
-    } else {
-      await _channel.invokeMethod('disableSecure');
+    const MethodChannel channel = MethodChannel('secure_screen');
+    try {
+      if (enabled) {
+        await channel.invokeMethod('enableSecure');
+      } else {
+        await channel.invokeMethod('disableSecure');
+      }
+    } catch (e) {
+      debugPrint("Error: $e");
     }
   }
 }
-
 
 class MyApp extends StatelessWidget {
   final Locale? savedLocale;
@@ -54,7 +65,7 @@ class MyApp extends StatelessWidget {
                 isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
             child: GetMaterialApp(
               debugShowCheckedModeBanner: false,
-              title: "Mega One Patient",
+              title: "Utthamk Gyaan Kamao",
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               translations: AppTranslations(),

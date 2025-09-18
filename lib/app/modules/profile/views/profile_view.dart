@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:uttham_gyaan/app/core/config/theme/app_colors.dart';
 import 'package:uttham_gyaan/app/core/config/theme/app_text_styles.dart';
 import 'package:uttham_gyaan/app/data/model/profile/profile_model.dart';
+import 'package:uttham_gyaan/app/modules/editProfile/views/edit_profile_view.dart';
 
 import '../controllers/profile_controller.dart';
 
@@ -148,13 +149,34 @@ class ProfileView extends GetView<ProfileController> {
                             radius: 65.r,
                             backgroundColor: AppColors.white,
                             child: CircleAvatar(
-                              radius: 58.r,
+                              radius: 65.r,
                               backgroundColor: AppColors.lightSurface,
-                              child: Icon(
-                                Icons.person_outline_rounded,
-                                size: 60.sp,
-                                color: AppColors.primaryColor,
-                              ),
+                              child:
+                                  (userData?.imagepath?.isNotEmpty ?? false)
+                                      ? ClipOval(
+                                        child: Image.network(
+                                          userData?.imagepath ?? "",
+                                          fit: BoxFit.cover,
+                                          width: double.infinity,
+                                          height: double.infinity,
+                                          errorBuilder: (
+                                            context,
+                                            error,
+                                            stackTrace,
+                                          ) {
+                                            return Icon(
+                                              Icons.person_outline_rounded,
+                                              size: 60.sp,
+                                              color: AppColors.primaryColor,
+                                            );
+                                          },
+                                        ),
+                                      )
+                                      : Icon(
+                                        Icons.person_outline_rounded,
+                                        size: 60.sp,
+                                        color: AppColors.primaryColor,
+                                      ),
                             ),
                           ),
                         ),
@@ -284,7 +306,9 @@ class ProfileView extends GetView<ProfileController> {
       actions: [
         IconButton(
           onPressed: () {
-            // Edit profile action
+            Get.to(
+              EditProfileView(profile: controller.profileModel.value?.data),
+            );
           },
           icon: Container(
             padding: EdgeInsets.all(8.w),
@@ -292,7 +316,11 @@ class ProfileView extends GetView<ProfileController> {
               // color: AppColors.white.withOpacity(0.2),
               borderRadius: BorderRadius.circular(12.r),
             ),
-            // child: Icon(Icons.edit_outlined, color: AppColors.white, size: 20.sp),
+            child: Icon(
+              Icons.edit_outlined,
+              color: AppColors.white,
+              size: 20.sp,
+            ),
           ),
         ),
         SizedBox(width: 8.w),

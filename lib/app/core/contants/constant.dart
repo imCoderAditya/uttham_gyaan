@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 
+BuildContext? globalContext_;
 void changeLanguage(Locale locale) {
   final box = GetStorage();
   box.write('languageCode', locale.languageCode);
@@ -37,7 +39,9 @@ Future<Color> getDominantColorFromUrl(String imageUrl) async {
     final Uint8List bytes = response.bodyBytes;
     final ui.Image image = decodeImageFromList(bytes) as ui.Image;
 
-    final ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    final ByteData? byteData = await image.toByteData(
+      format: ui.ImageByteFormat.rawRgba,
+    );
     if (byteData == null) return Colors.grey;
 
     final Uint8List pixels = byteData.buffer.asUint8List();
@@ -67,7 +71,8 @@ Future<Color> getDominantColorFromUrl(String imageUrl) async {
     if (colorCount.isEmpty) return Colors.grey;
 
     // Find the most frequent color
-    final dominantColor = colorCount.entries.reduce((a, b) => a.value > b.value ? a : b).key;
+    final dominantColor =
+        colorCount.entries.reduce((a, b) => a.value > b.value ? a : b).key;
 
     // Convert back to full RGB values
     final r = ((dominantColor >> 16) & 0xFF) * 16;
@@ -92,7 +97,9 @@ Future<Color> getAverageColorFromUrl(String imageUrl) async {
     final Uint8List bytes = response.bodyBytes;
     final ui.Image image = decodeImageFromList(bytes) as ui.Image;
 
-    final ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    final ByteData? byteData = await image.toByteData(
+      format: ui.ImageByteFormat.rawRgba,
+    );
     if (byteData == null) return Colors.grey;
 
     final Uint8List pixels = byteData.buffer.asUint8List();
@@ -122,8 +129,28 @@ Future<Color> getAverageColorFromUrl(String imageUrl) async {
 }
 
 String extractVideoId(String url) {
-  final RegExp regExp = RegExp(r'(?:v=|\/)([0-9A-Za-z_-]{11})', caseSensitive: false, multiLine: false);
+  final RegExp regExp = RegExp(
+    r'(?:v=|\/)([0-9A-Za-z_-]{11})',
+    caseSensitive: false,
+    multiLine: false,
+  );
   final match = regExp.firstMatch(url);
   return match != null ? match.group(1)! : '';
 }
 
+final userid = LocalStorageService.getUserId();
+String? refferal = '''
+🌟 Join Uttamk Gyan Kamao! 🌟
+
+📚 Learn new skills
+💼 Grow with knowledge
+💰 Earn from opportunities
+
+👉 Register here:
+https://uttamkgyankamao.com/Registration.aspx?ReferredByUserID=$userid
+
+📲 Download the app now:
+https://play.google.com/store/apps/details?id=com.vs.utthamgyaankamao
+
+✨ Start your journey to Learn • Grow • Earn today!
+''';

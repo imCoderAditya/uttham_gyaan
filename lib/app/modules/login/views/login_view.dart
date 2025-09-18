@@ -7,6 +7,7 @@ import 'package:uttham_gyaan/app/core/config/theme/app_colors.dart';
 import 'package:uttham_gyaan/app/core/config/theme/app_text_styles.dart';
 import 'package:uttham_gyaan/app/modules/forgetPassword/views/forget_password_view.dart';
 import 'package:uttham_gyaan/app/modules/login/controllers/login_controller.dart';
+import 'package:uttham_gyaan/app/routes/app_pages.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
 
 class LoginView extends GetView<LoginController> {
@@ -431,9 +432,9 @@ class LoginView extends GetView<LoginController> {
             ),
           ),
           GestureDetector(
-            onTap: () => Get.toNamed('/register'),
+            onTap: () => Get.toNamed(Routes.REGISTER),
             child: Text(
-              'sign_up'.tr, // 'Sign Up'
+              'create_New_Account'.tr, // 'Sign Up'
               style: AppTextStyles.body().copyWith(
                 fontSize: 14.sp,
                 color: colorScheme.primary,

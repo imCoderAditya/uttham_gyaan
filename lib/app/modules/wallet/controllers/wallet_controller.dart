@@ -35,4 +35,7 @@ class WalletController extends GetxController {
     fetchWallet();
     super.onInit();
   }
-}
+
+ 
+  
+  }

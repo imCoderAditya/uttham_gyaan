@@ -6,9 +6,9 @@ import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:uttham_gyaan/app/core/config/theme/app_colors.dart';
 import 'package:uttham_gyaan/app/core/config/theme/app_text_styles.dart';
+import 'package:uttham_gyaan/app/core/contants/constant.dart';
 import 'package:uttham_gyaan/app/data/model/wallet/wallet_model.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
-import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 import 'package:uttham_gyaan/components/app_drawer.dart';
 import '../../Bank/components/commision_screen.dart';
 import '../../Bank/views/bank_view.dart';
@@ -20,7 +20,7 @@ class WalletView extends GetView<WalletController> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final userId = LocalStorageService.getUserId();
+
     return GetBuilder(
       autoRemove: false,
       init: WalletController(),
@@ -49,10 +49,7 @@ class WalletView extends GetView<WalletController> {
                       SizedBox(height: 24.h),
                       _buildReferralSection(context, dashboardData),
                       SizedBox(height: 20.h),
-                      referralLinkButton(
-                        context,
-                        "https://uttamkgyankamao.com/Registration.aspx?ReferredByUserID=$userId",
-                      ),
+                      referralLinkButton(context, refferal ?? ""),
                     ],
                   ),
                 );

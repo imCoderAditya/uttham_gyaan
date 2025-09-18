@@ -86,7 +86,5 @@ class MycourseController extends GetxController {
     searchController.clear();
   }
 
-  Future<void> fetchMyCourses() async {
-    // Your API call implementation
-  }
+  
 }

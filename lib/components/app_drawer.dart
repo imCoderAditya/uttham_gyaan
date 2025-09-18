@@ -8,11 +8,20 @@ import 'package:uttham_gyaan/app/core/config/theme/app_text_styles.dart';
 import 'package:uttham_gyaan/app/core/config/theme/theme_controller.dart';
 import 'package:uttham_gyaan/app/core/contants/constant.dart';
 import 'package:uttham_gyaan/app/modules/Bank/components/commision_screen.dart';
+import 'package:uttham_gyaan/app/modules/home/controllers/home_controller.dart';
+import 'package:uttham_gyaan/app/modules/mycourse/controllers/mycourse_controller.dart';
 import 'package:uttham_gyaan/app/modules/mycourse/views/mycourse_view.dart';
 import 'package:uttham_gyaan/app/modules/profile/controllers/profile_controller.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 import 'package:uttham_gyaan/components/web_view_ui.dart';
+
+final homeController =
+    Get.isRegistered() ? Get.find<HomeController>() : Get.put(HomeController());
+final mycourseController =
+    Get.isRegistered()
+        ? Get.find<MycourseController>()
+        : Get.put(MycourseController());
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -142,11 +151,13 @@ class AppDrawer extends StatelessWidget {
                   icon: Icons.privacy_tip,
                   title: 'terms_condition'.tr,
                   onTap:
-                      () => Get.to(WebViewUi(
-                        title: 'terms_condition'.tr,
-                        url:
-                            "https://uttamkgyankamao.com/Term_and_Conditions.aspx",
-                      )),
+                      () => Get.to(
+                        WebViewUi(
+                          title: 'terms_condition'.tr,
+                          url:
+                              "https://uttamkgyankamao.com/Term_and_Conditions.aspx",
+                        ),
+                      ),
                 ),
 
                 // Divider
@@ -190,6 +201,7 @@ class AppDrawer extends StatelessWidget {
 
   Widget _buildDrawerHeader(BuildContext context) {
     final controller = Get.put(ProfileController());
+    final profile = controller.profileModel.value?.data;
     return Builder(
       builder: (context) {
         return Container(
@@ -227,10 +239,35 @@ class AppDrawer extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: Icon(
-                      Icons.person_rounded,
-                      size: 40.sp,
-                      color: AppColors.white,
+                    child: CircleAvatar(
+                      radius: 65.r,
+                      backgroundColor: AppColors.white,
+                      child: CircleAvatar(
+                        radius: 65.r,
+                        backgroundColor: AppColors.lightSurface,
+                        child:
+                            (profile?.imagepath?.isNotEmpty ?? false)
+                                ? ClipOval(
+                                  child: Image.network(
+                                    profile?.imagepath ?? "",
+                                    fit: BoxFit.cover,
+                                    width: double.infinity,
+                                    height: double.infinity,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Icon(
+                                        Icons.person_outline_rounded,
+                                        size: 60.sp,
+                                        color: AppColors.primaryColor,
+                                      );
+                                    },
+                                  ),
+                                )
+                                : Icon(
+                                  Icons.person_outline_rounded,
+                                  size: 60.sp,
+                                  color: AppColors.primaryColor,
+                                ),
+                      ),
                     ),
                   ),
                   SizedBox(height: 12.h),
@@ -508,6 +545,8 @@ class AppDrawer extends StatelessWidget {
   void _changeLanguage(Locale locale) {
     changeLanguage(locale);
     Get.forceAppUpdate();
+    homeController.fetchAllCourse();
+    mycourseController.fetchStudentCourse();
   }
 
   void _showLogoutDialog(BuildContext context) {

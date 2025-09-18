@@ -20,6 +20,8 @@ abstract class Routes {
   static const CERTIFICATE = _Paths.CERTIFICATE;
   static const WEBVIEW = _Paths.WEBVIEW;
   static const FORGET_PASSWORD = _Paths.FORGET_PASSWORD;
+  static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
+  static const CHANGE_PASSWORD = _Paths.CHANGE_PASSWORD;
 }
 
 abstract class _Paths {
@@ -41,4 +43,6 @@ abstract class _Paths {
   static const CERTIFICATE = '/certificate';
   static const WEBVIEW = '/webview';
   static const FORGET_PASSWORD = '/forget-password';
+  static const EDIT_PROFILE = '/edit-profile';
+  static const CHANGE_PASSWORD = '/change-password';
 }
