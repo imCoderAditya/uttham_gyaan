@@ -64,13 +64,21 @@ class RegisterController extends GetxController {
 
       if (response != null && response.statusCode == 201) {
         int userId = response.data?["userId"] ?? "";
+        String amount = response.data?["amount"] ?? "";
         debugPrint("===>$userId");
-        await startPayment(
-          name: fullNameController.text,
-          description: "payment",
-          amount: 1000,
-          userId: userId.toString(),
-        );
+
+        if (amount.isEmpty) {
+          await LocalStorageService.saveLogin(userId: userId.toString());
+          Get.offAllNamed(Routes.NAV);
+        } else {
+          double? amountValue = double.tryParse(amount) ?? 0.0;
+          await startPayment(
+            name: fullNameController.text,
+            description: "payment",
+            amount: amountValue,
+            userId: userId.toString(),
+          );
+        }
       } else {
         SnackBarView.showError(message: response.data['message'] ?? "");
       }

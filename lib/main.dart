@@ -13,6 +13,7 @@ import 'package:uttham_gyaan/app/locales/locales.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
 import 'package:uttham_gyaan/components/restart_app.dart';
 
+  
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();

@@ -8,7 +8,9 @@ import 'package:uttham_gyaan/app/core/config/theme/app_text_styles.dart';
 import 'package:uttham_gyaan/app/modules/forgetPassword/views/forget_password_view.dart';
 import 'package:uttham_gyaan/app/modules/login/controllers/login_controller.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
+import 'package:uttham_gyaan/main.dart';
 
 class LoginView extends GetView<LoginController> {
   const LoginView({super.key});

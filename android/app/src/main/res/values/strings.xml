@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="facebook_app_id">2008416723285097</string>
+  <string name="facebook_client_token">6968d8c26ccd762d7c7fd07f5d02843e</string>
+  <string name="fb_login_protocol_scheme">fb2008416723285097</string>
+  <string name="app_name">Uttamk gyan kamao</string>
+</resources>

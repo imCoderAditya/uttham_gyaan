@@ -54,6 +54,7 @@ dependencies:
   permission_handler:
   path_provider: ^2.0.15
   image_picker: ^1.2.0
+  facebook_app_events: ^0.24.0
   
 
 

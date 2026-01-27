@@ -7,6 +7,8 @@ import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/modules/language/views/language_view.dart';
 import 'package:uttham_gyaan/app/modules/login/views/login_view.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 
 class SplashController extends GetxController with GetTickerProviderStateMixin {
   // Background animation
@@ -34,43 +36,63 @@ class SplashController extends GetxController with GetTickerProviderStateMixin {
   @override
   void onInit() {
     super.onInit();
+    AnalyticsService.instance.logEvent(AnalyticsScreens.splash);
     _initAnimations();
     _startSplashSequence();
   }
 
   void _initAnimations() {
     // Background animation
-    backgroundAnimationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200));
-    backgroundAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: backgroundAnimationController, curve: Curves.easeInOut));
+    backgroundAnimationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    );
+    backgroundAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: backgroundAnimationController,
+        curve: Curves.easeInOut,
+      ),
+    );
 
     // Logo animations
-    logoAnimationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 1000));
-    logoScaleAnimation = Tween<double>(
-      begin: 0.3,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: logoAnimationController, curve: Curves.elasticOut));
-    logoOpacityAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: logoAnimationController, curve: Curves.easeIn));
+    logoAnimationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1000),
+    );
+    logoScaleAnimation = Tween<double>(begin: 0.3, end: 1.0).animate(
+      CurvedAnimation(
+        parent: logoAnimationController,
+        curve: Curves.elasticOut,
+      ),
+    );
+    logoOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: logoAnimationController, curve: Curves.easeIn),
+    );
 
     // Text animations
-    textAnimationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 800));
+    textAnimationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
     textSlideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.5),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: textAnimationController, curve: Curves.easeOut));
-    textOpacityAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: textAnimationController, curve: Curves.easeIn));
+    ).animate(
+      CurvedAnimation(parent: textAnimationController, curve: Curves.easeOut),
+    );
+    textOpacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: textAnimationController, curve: Curves.easeIn),
+    );
 
     // Particle animation
-    particleAnimationController = AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat();
-    particleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(particleAnimationController);
+    particleAnimationController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 4),
+    )..repeat();
+    particleAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(particleAnimationController);
   }
 
   Future<void> _startSplashSequence() async {

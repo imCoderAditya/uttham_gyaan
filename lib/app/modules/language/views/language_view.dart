@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:uttham_gyaan/app/core/config/theme/app_text_styles.dart';
 import 'package:uttham_gyaan/app/core/contants/constant.dart';
+import 'package:uttham_gyaan/app/modules/language/controllers/language_controller.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart' show Routes;
 
 class LanguageView extends StatefulWidget {
@@ -14,7 +15,8 @@ class LanguageView extends StatefulWidget {
   State<LanguageView> createState() => _LanguageSelectionPageState();
 }
 
-class _LanguageSelectionPageState extends State<LanguageView> with TickerProviderStateMixin {
+class _LanguageSelectionPageState extends State<LanguageView>
+    with TickerProviderStateMixin {
   late AnimationController _fadeController;
   late AnimationController _slideController;
   late AnimationController _scaleController;
@@ -55,10 +57,22 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
   }
 
   void _initAnimations() {
-    _fadeController = AnimationController(duration: const Duration(milliseconds: 1200), vsync: this);
-    _slideController = AnimationController(duration: const Duration(milliseconds: 800), vsync: this);
-    _scaleController = AnimationController(duration: const Duration(milliseconds: 600), vsync: this);
-    _floatingController = AnimationController(duration: const Duration(milliseconds: 3000), vsync: this);
+    _fadeController = AnimationController(
+      duration: const Duration(milliseconds: 1200),
+      vsync: this,
+    );
+    _slideController = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+    _scaleController = AnimationController(
+      duration: const Duration(milliseconds: 600),
+      vsync: this,
+    );
+    _floatingController = AnimationController(
+      duration: const Duration(milliseconds: 3000),
+      vsync: this,
+    );
 
     _fadeAnimation = Tween<double>(
       begin: 0.0,
@@ -67,15 +81,15 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.5),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _slideController, curve: Curves.elasticOut));
-    _scaleAnimation = Tween<double>(
-      begin: 0.8,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _scaleController, curve: Curves.elasticOut));
-    _floatingAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _floatingController, curve: Curves.easeInOut));
+    ).animate(
+      CurvedAnimation(parent: _slideController, curve: Curves.elasticOut),
+    );
+    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(parent: _scaleController, curve: Curves.elasticOut),
+    );
+    _floatingAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _floatingController, curve: Curves.easeInOut),
+    );
   }
 
   void _startAnimations() async {
@@ -108,7 +122,9 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
 
   void _continueWithLanguage() {
     if (selectedLanguage != null) {
-      final language = languages.firstWhere((lang) => lang.languageCode == selectedLanguage);
+      final language = languages.firstWhere(
+        (lang) => lang.languageCode == selectedLanguage,
+      );
       Get.updateLocale(Locale(language.languageCode, language.countryCode));
 
       // final languageTitle = language.titleKey.tr;
@@ -129,7 +145,7 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-
+    Get.put(LanguageController());
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -147,16 +163,18 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
-            child: Column(
-              children: [
-                SizedBox(height: 60.h),
-                _buildHeader(context),
-                SizedBox(height: 60.h),
-                Expanded(child: _buildLanguageOptions(context)),
-                SizedBox(height: 40.h),
-                _buildContinueButton(context),
-                SizedBox(height: 40.h),
-              ],
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: 60.h),
+                  _buildHeader(context),
+                  SizedBox(height: 60.h),
+                  _buildLanguageOptions(context),
+                  SizedBox(height: 40.h),
+                  _buildContinueButton(context),
+                  SizedBox(height: 40.h),
+                ],
+              ),
             ),
           ),
         ),
@@ -198,7 +216,11 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                         ),
                       ],
                     ),
-                    child: Icon(Icons.language_rounded, size: 60.sp, color: Colors.white),
+                    child: Icon(
+                      Icons.language_rounded,
+                      size: 60.sp,
+                      color: Colors.white,
+                    ),
                   ),
                 );
               },
@@ -216,7 +238,10 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
             SizedBox(height: 12.h),
             Text(
               'subtitle_select_to_continue'.tr,
-              style: AppTextStyles.body().copyWith(fontSize: 16.sp, color: colorScheme.onSurfaceVariant),
+              style: AppTextStyles.body().copyWith(
+                fontSize: 16.sp,
+                color: colorScheme.onSurfaceVariant,
+              ),
               textAlign: TextAlign.center,
             ),
           ],
@@ -229,14 +254,17 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
     return ScaleTransition(
       scale: _scaleAnimation,
       child: ListView.builder(
+        physics: NeverScrollableScrollPhysics(),
+
         itemCount: languages.length,
-        padding: EdgeInsets.symmetric(vertical: 16.h),
+        shrinkWrap: true,
+        padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           final language = languages[index];
           final isSelected = selectedLanguage == language.languageCode;
           return AnimatedContainer(
             duration: const Duration(milliseconds: 300),
-            margin: EdgeInsets.only(bottom: 20.h),
+            margin: EdgeInsets.only(bottom: 10.h),
             child: _buildLanguageCard(context, language, isSelected),
           );
         },
@@ -244,7 +272,11 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
     );
   }
 
-  Widget _buildLanguageCard(BuildContext context, LanguageOption language, bool isSelected) {
+  Widget _buildLanguageCard(
+    BuildContext context,
+    LanguageOption language,
+    bool isSelected,
+  ) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -254,14 +286,27 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
       decoration: BoxDecoration(
         gradient:
             isSelected
-                ? LinearGradient(colors: language.gradient, begin: Alignment.topLeft, end: Alignment.bottomRight)
+                ? LinearGradient(
+                  colors: language.gradient,
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
                 : null,
         color: isSelected ? null : colorScheme.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: isSelected ? Colors.transparent : colorScheme.outline.withOpacity(0.2), width: 2.w),
+        border: Border.all(
+          color:
+              isSelected
+                  ? Colors.transparent
+                  : colorScheme.outline.withOpacity(0.2),
+          width: 2.w,
+        ),
         boxShadow: [
           BoxShadow(
-            color: isSelected ? language.gradient.first.withOpacity(0.3) : Colors.black.withOpacity(0.05),
+            color:
+                isSelected
+                    ? language.gradient.first.withOpacity(0.3)
+                    : Colors.black.withOpacity(0.05),
             blurRadius: isSelected ? 20.r : 10.r,
             offset: Offset(0, isSelected ? 8.h : 4.h),
             spreadRadius: 0,
@@ -281,10 +326,18 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                   width: 60.w,
                   height: 60.w,
                   decoration: BoxDecoration(
-                    color: isSelected ? Colors.white.withOpacity(0.2) : colorScheme.primary.withOpacity(0.1),
+                    color:
+                        isSelected
+                            ? Colors.white.withOpacity(0.2)
+                            : colorScheme.primary.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(16.r),
                   ),
-                  child: Center(child: Text(language.flag, style: TextStyle(fontSize: 30.sp))),
+                  child: Center(
+                    child: Text(
+                      language.flag,
+                      style: TextStyle(fontSize: 30.sp),
+                    ),
+                  ),
                 ),
                 SizedBox(width: 20.w),
                 Expanded(
@@ -296,7 +349,8 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                         style: AppTextStyles.headlineMedium().copyWith(
                           fontSize: 22.sp,
                           fontWeight: FontWeight.bold,
-                          color: isSelected ? Colors.white : colorScheme.onSurface,
+                          color:
+                              isSelected ? Colors.white : colorScheme.onSurface,
                         ),
                       ),
                       SizedBox(height: 4.h),
@@ -304,7 +358,10 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                         language.subtitleKey.tr,
                         style: AppTextStyles.body().copyWith(
                           fontSize: 14.sp,
-                          color: isSelected ? Colors.white.withOpacity(0.8) : colorScheme.onSurfaceVariant,
+                          color:
+                              isSelected
+                                  ? Colors.white.withOpacity(0.8)
+                                  : colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -318,11 +375,21 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                     shape: BoxShape.circle,
                     color: isSelected ? Colors.white : Colors.transparent,
                     border: Border.all(
-                      color: isSelected ? Colors.white : colorScheme.outline.withOpacity(0.3),
+                      color:
+                          isSelected
+                              ? Colors.white
+                              : colorScheme.outline.withOpacity(0.3),
                       width: 2.w,
                     ),
                   ),
-                  child: isSelected ? Icon(Icons.check, size: 16.sp, color: language.gradient.first) : null,
+                  child:
+                      isSelected
+                          ? Icon(
+                            Icons.check,
+                            size: 16.sp,
+                            color: language.gradient.first,
+                          )
+                          : null,
                 ),
               ],
             ),
@@ -349,11 +416,20 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                   end: Alignment.bottomRight,
                 )
                 : null,
-        color: selectedLanguage != null ? null : colorScheme.outline.withOpacity(0.3),
+        color:
+            selectedLanguage != null
+                ? null
+                : colorScheme.outline.withOpacity(0.3),
         borderRadius: BorderRadius.circular(16.r),
         boxShadow:
             selectedLanguage != null
-                ? [BoxShadow(color: colorScheme.primary.withOpacity(0.3), blurRadius: 20.r, offset: Offset(0, 8.h))]
+                ? [
+                  BoxShadow(
+                    color: colorScheme.primary.withOpacity(0.3),
+                    blurRadius: 20.r,
+                    offset: Offset(0, 8.h),
+                  ),
+                ]
                 : null,
       ),
       child: Material(
@@ -371,7 +447,10 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                   style: AppTextStyles.body().copyWith(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
-                    color: selectedLanguage != null ? Colors.white : colorScheme.onSurfaceVariant,
+                    color:
+                        selectedLanguage != null
+                            ? Colors.white
+                            : colorScheme.onSurfaceVariant,
                   ),
                 ),
                 SizedBox(width: 12.w),
@@ -380,7 +459,10 @@ class _LanguageSelectionPageState extends State<LanguageView> with TickerProvide
                   turns: selectedLanguage != null ? 0 : -0.25,
                   child: Icon(
                     Icons.arrow_forward_rounded,
-                    color: selectedLanguage != null ? Colors.white : colorScheme.onSurfaceVariant,
+                    color:
+                        selectedLanguage != null
+                            ? Colors.white
+                            : colorScheme.onSurfaceVariant,
                     size: 20.sp,
                   ),
                 ),

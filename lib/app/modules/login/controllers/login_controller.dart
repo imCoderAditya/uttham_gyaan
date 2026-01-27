@@ -6,6 +6,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
 
@@ -18,6 +20,7 @@ class LoginController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    AnalyticsService.instance.logEvent(AnalyticsScreens.login);
     GetStorage.init();
   }
 
@@ -39,7 +42,10 @@ class LoginController extends GetxController {
     try {
       final response = await BaseClient.post(
         api: EndPoint.Login,
-        data: {'Identifier': identifierController.text, 'PasswordHash': passwordController.text},
+        data: {
+          'Identifier': identifierController.text,
+          'PasswordHash': passwordController.text,
+        },
       );
 
       final user = response.data?["User"] ?? "";
@@ -50,7 +56,9 @@ class LoginController extends GetxController {
         // SnackBarView.showSuccess(message: response.data['Message']);
         Get.offAllNamed(Routes.NAV);
       } else {
-        SnackBarView.showWarning(message: response.data['Message'] ?? 'login_failed'.tr);
+        SnackBarView.showWarning(
+          message: response.data['Message'] ?? 'login_failed'.tr,
+        );
       }
     } catch (e) {
       SnackBarView.showWarning(message: 'something_went_wrong'.tr);
