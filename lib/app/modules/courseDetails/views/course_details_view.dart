@@ -101,7 +101,8 @@ class CourseDetailsView extends GetView<CourseDetailsController> {
                           color: colorScheme.primary,
                         ),
                         onPressed: () {
-                          _showVideoPlayer(context);
+                          // _showVideoPlayer(context);
+                          _showEnrollmentDialog(context);
                         },
                       ),
                     ),
@@ -288,47 +289,47 @@ class CourseDetailsView extends GetView<CourseDetailsController> {
                   ),
 
                   // Course Content Section
-                  _buildSection(
-                    context,
-                    title: 'Course Content',
-                    content: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Column(
-                        children: [
-                          _buildContentItem(
-                            context,
-                            title: 'Introduction',
-                            duration: '5:30',
-                            isLocked: false,
-                          ),
-                          _buildContentItem(
-                            context,
-                            title: 'Getting Started',
-                            duration: '12:45',
-                            isLocked: false,
-                          ),
-                          _buildContentItem(
-                            context,
-                            title: 'Advanced Concepts',
-                            duration: '18:20',
-                            isLocked: true,
-                          ),
-                          _buildContentItem(
-                            context,
-                            title: 'Practical Examples',
-                            duration: '25:15',
-                            isLocked: true,
-                          ),
-                          _buildContentItem(
-                            context,
-                            title: 'Final Assessment',
-                            duration: '8:10',
-                            isLocked: true,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                  // _buildSection(
+                  //   context,
+                  //   title: 'Course Content',
+                  //   content: Padding(
+                  //     padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  //     child: Column(
+                  //       children: [
+                  //         _buildContentItem(
+                  //           context,
+                  //           title: 'Introduction',
+                  //           duration: '5:30',
+                  //           isLocked: true,
+                  //         ),
+                  //         _buildContentItem(
+                  //           context,
+                  //           title: 'Getting Started',
+                  //           duration: '12:45',
+                  //           isLocked: true,
+                  //         ),
+                  //         _buildContentItem(
+                  //           context,
+                  //           title: 'Advanced Concepts',
+                  //           duration: '18:20',
+                  //           isLocked: true,
+                  //         ),
+                  //         _buildContentItem(
+                  //           context,
+                  //           title: 'Practical Examples',
+                  //           duration: '25:15',
+                  //           isLocked: true,
+                  //         ),
+                  //         _buildContentItem(
+                  //           context,
+                  //           title: 'Final Assessment',
+                  //           duration: '8:10',
+                  //           isLocked: true,
+                  //         ),
+                  //       ],
+                  //     ),
+                  //   ),
+                  // ),
 
                   // Instructor Section
                   _buildSection(
