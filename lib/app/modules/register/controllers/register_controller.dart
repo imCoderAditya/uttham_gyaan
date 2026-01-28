@@ -9,6 +9,10 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_buttons.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_events.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/rezerpay_service/rezerpay_service.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
 
@@ -30,6 +34,7 @@ class RegisterController extends GetxController {
   void onInit() {
     super.onInit();
     GetStorage.init();
+    AnalyticsService.instance.logEvent(AnalyticsScreens.register);
   }
 
   @override
@@ -44,7 +49,7 @@ class RegisterController extends GetxController {
 
   Future<void> register() async {
     if (!formKey.currentState!.validate()) return;
-
+    AnalyticsService.instance.logEvent(AnalyticsButtons.register);
     isLoading.value = true;
     try {
       final response = await BaseClient.post(
@@ -70,6 +75,7 @@ class RegisterController extends GetxController {
         if (amount.isEmpty) {
           await LocalStorageService.saveLogin(userId: userId.toString());
           Get.offAllNamed(Routes.NAV);
+          AnalyticsService.instance.logEvent(AnalyticsEvents.registerSuccess);
         } else {
           double? amountValue = double.tryParse(amount) ?? 0.0;
           await startPayment(

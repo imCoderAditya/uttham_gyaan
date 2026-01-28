@@ -1,6 +1,7 @@
 class AnalyticsScreens {
   static const splash = 'splash_screen';
   static const login = 'login_screen';
+  static const nav = 'nav_screen';
   static const register = 'register_screen';
   static const home = 'home_screen';
   static const profile = 'profile_screen';

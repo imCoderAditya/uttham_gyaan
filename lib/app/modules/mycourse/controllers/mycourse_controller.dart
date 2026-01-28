@@ -6,6 +6,8 @@ import 'package:uttham_gyaan/app/core/utils/logger_utils.dart';
 import 'package:uttham_gyaan/app/data/model/course/my_course_model.dart';
 import 'package:uttham_gyaan/app/data/model/video/course_video_model.dart';
 import 'package:uttham_gyaan/app/data/repositories/api_repo.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 
 class MycourseController extends GetxController {
   final isLoading = false.obs;
@@ -59,6 +61,7 @@ class MycourseController extends GetxController {
   @override
   void onInit() {
     fetchStudentCourse();
+    AnalyticsService.instance.logEvent(AnalyticsScreens.myCourse);
     super.onInit();
   }
 
@@ -85,6 +88,4 @@ class MycourseController extends GetxController {
   void clearSearch() {
     searchController.clear();
   }
-
-  
 }

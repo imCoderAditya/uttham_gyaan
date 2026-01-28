@@ -8,6 +8,8 @@ import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
 import 'package:uttham_gyaan/app/data/model/course/course_model.dart';
 import 'package:uttham_gyaan/app/data/model/slider/slider_model.dart';
 import 'package:uttham_gyaan/app/data/repositories/api_repo.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/components/image_slider_ui.dart';
 
 class HomeController extends GetxController {
@@ -98,6 +100,7 @@ class HomeController extends GetxController {
   void onInit() {
     fetchSlider();
     fetchAllCourse();
+    AnalyticsService.instance.logEvent(AnalyticsScreens.home);
     super.onInit();
   }
 }

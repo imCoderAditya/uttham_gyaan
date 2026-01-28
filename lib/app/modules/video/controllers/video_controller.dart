@@ -8,6 +8,9 @@ import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
 import 'package:uttham_gyaan/app/data/model/quiz/quiz_result_model.dart';
 import 'package:uttham_gyaan/app/data/model/video/video_details_model.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart'
+    show AnalyticsScreens;
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 
 class VideoController extends GetxController {
@@ -105,4 +108,9 @@ class VideoController extends GetxController {
     }
   }
 
+  @override
+  void onInit() {
+    AnalyticsService.instance.logEvent(AnalyticsScreens.video);
+    super.onInit();
+  }
 }

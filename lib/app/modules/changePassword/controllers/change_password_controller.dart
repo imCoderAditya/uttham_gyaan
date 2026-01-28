@@ -8,6 +8,10 @@ import 'package:get/route_manager.dart';
 
 import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_buttons.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_events.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
 
@@ -128,6 +132,7 @@ class ChangePasswordController extends GetxController {
     if (!formKey.currentState!.validate()) {
       return;
     }
+    AnalyticsService.instance.logEvent(AnalyticsButtons.changePassword);
 
     try {
       isLoading.value = true;
@@ -145,6 +150,9 @@ class ChangePasswordController extends GetxController {
         Get.back();
         SnackBarView.showSuccess(message: response?.data["message"] ?? "");
         _clearFields();
+        AnalyticsService.instance.logEvent(
+          AnalyticsEvents.changePasswordSuccess,
+        );
       } else {
         SnackBarView.showError(message: response?.data["message"] ?? "");
       }
@@ -159,5 +167,11 @@ class ChangePasswordController extends GetxController {
     currentPasswordController.clear();
     newPasswordController.clear();
     confirmPasswordController.clear();
+  }
+
+  @override
+  void onInit() {
+    AnalyticsService.instance.logEvent(AnalyticsScreens.changePassword);
+    super.onInit();
   }
 }

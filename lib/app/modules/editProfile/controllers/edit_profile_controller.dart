@@ -14,6 +14,8 @@ import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
 import 'package:uttham_gyaan/app/data/model/profile/profile_model.dart';
 import 'package:uttham_gyaan/app/modules/profile/controllers/profile_controller.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
 import 'package:path/path.dart' as path;
@@ -39,7 +41,9 @@ class EditProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
     loadUserProfile();
+    AnalyticsService.instance.logEvent(AnalyticsScreens.certificate);
   }
 
   @override

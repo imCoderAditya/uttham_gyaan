@@ -6,6 +6,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
 import 'package:uttham_gyaan/app/routes/app_pages.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_buttons.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_events.dart';
 import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
 import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
@@ -38,6 +40,7 @@ class LoginController extends GetxController {
   }
 
   Future<void> login() async {
+    AnalyticsService.instance.logEvent(AnalyticsButtons.login);
     isLoading.value = true;
     try {
       final response = await BaseClient.post(
@@ -55,6 +58,7 @@ class LoginController extends GetxController {
 
         // SnackBarView.showSuccess(message: response.data['Message']);
         Get.offAllNamed(Routes.NAV);
+        AnalyticsService.instance.logEvent(AnalyticsEvents.loginSuccess);
       } else {
         SnackBarView.showWarning(
           message: response.data['Message'] ?? 'login_failed'.tr,

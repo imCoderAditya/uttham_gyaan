@@ -6,6 +6,8 @@ import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/endpoint/end_point.dart';
 import 'package:uttham_gyaan/app/data/model/certificate/cartificate_model.dart';
 import 'package:uttham_gyaan/app/modules/webview/views/webview_view.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 
 class CertificateController extends GetxController {
@@ -60,5 +62,11 @@ class CertificateController extends GetxController {
         snackPosition: SnackPosition.BOTTOM,
       );
     }
+  }
+
+  @override
+  void onInit() {
+    AnalyticsService.instance.logEvent(AnalyticsScreens.certificate);
+    super.onInit();
   }
 }

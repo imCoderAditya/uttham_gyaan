@@ -384,6 +384,8 @@ class LoginView extends GetView<LoginController> {
 
             FocusScope.of(context).unfocus();
             controller.login();
+   
+
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,

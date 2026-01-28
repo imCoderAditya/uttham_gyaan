@@ -7,6 +7,9 @@ import 'package:uttham_gyaan/app/core/contants/constant.dart';
 import 'package:uttham_gyaan/app/data/baseclient/base_client.dart';
 import 'package:uttham_gyaan/app/data/model/quiz/quiz_model.dart';
 import 'package:uttham_gyaan/app/modules/video/controllers/video_controller.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart'
+    show AnalyticsService;
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
 
@@ -174,5 +177,11 @@ class QuizController extends GetxController {
   // Check if user has answered current question
   bool hasAnsweredCurrentQuestion() {
     return userAnswers.containsKey(currentQuestionIndex.value);
+  }
+
+  @override
+  void onInit() {
+    AnalyticsService.instance.logEvent(AnalyticsScreens.quiz);
+    super.onInit();
   }
 }

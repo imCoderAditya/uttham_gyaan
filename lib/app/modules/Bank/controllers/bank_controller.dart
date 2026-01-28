@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:uttham_gyaan/app/modules/Bank/components/add_bank.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_screens.dart';
+import 'package:uttham_gyaan/app/services/analytics/analytics_service.dart';
 import 'package:uttham_gyaan/app/services/storage/local_storage_service.dart';
 import 'package:uttham_gyaan/components/Snack_bar_view.dart';
 import 'package:uttham_gyaan/components/global_loader.dart';
@@ -99,6 +101,7 @@ class BankController extends GetxController {
     super.onInit();
     fetchBank();
     fetchCommissions();
+    AnalyticsService.instance.logEvent(AnalyticsScreens.bank);
   }
 
   Future<void> fetchBank() async {

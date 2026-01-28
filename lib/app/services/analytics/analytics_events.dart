@@ -4,6 +4,9 @@ class AnalyticsEvents {
   static const loginSuccess = 'login_success';
   static const loginFailed = 'login_failed';
   static const logout = 'logout';
+  static const forgotPasswordSuccess = 'forgot_password_success';
+  static const changePasswordSuccess = 'change_password_success';
+
 
   // Registration
   static const registerSuccess = 'register_success';
